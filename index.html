@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BMI Calculator</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+      text-align: center;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+    }
+
+    button {
+      background: blue;
+      color: white;
+      padding: 10px;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      border-radius: 5px;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>BMI Calculator</h2>
+
+  <input type="number" id="weight" placeholder="Weight (kg)">
+  <input type="number" id="height" placeholder="Height (cm)">
+
+  <button onclick="calculateBMI()">Calculate</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+function calculateBMI() {
+  let weight = parseFloat(document.getElementById("weight").value);
+  let height = parseFloat(document.getElementById("height").value);
+
+  if (!weight || !height) {
+    document.getElementById("result").innerHTML = "Enter valid values";
+    return;
+  }
+
+  let heightM = height / 100;
+  let bmi = weight / (heightM * heightM);
+
+  let category = "";
+  let color = "";
+
+  if (bmi < 18.5) {
+    category = "Underweight";
+    color = "blue";
+  } 
+  else if (bmi < 24.9) {
+    category = "Normal weight";
+    color = "green";
+  } 
+  else if (bmi < 29.9) {
+    category = "Overweight";
+    color = "orange";
+  } 
+  else {
+    category = "Obese";
+    color = "red";
+  }
+
+  document.getElementById("result").innerHTML =
+    `<span style="color:${color}">
+      BMI: ${bmi.toFixed(2)} - ${category}
+    </span>`;
+}
+</script>
+
+</body>
+</html>
